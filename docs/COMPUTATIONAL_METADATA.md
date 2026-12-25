@@ -449,5 +449,5 @@ The [Reproduction Guide](REPRODUCTION_INDEX.md) distinguishes reproduction from 
 - [User Guide](USER_GUIDE.md): detailed documentation of the reusable implementation.
 - [Reproduction Guide](REPRODUCTION_INDEX.md): experiment-specific reproduction commands.
 - [Experiment Manifest](experiment_manifest.csv): structured inventory of experiment configurations and result sources.
-- [Examples and Applications Reproduction Notes](STAGE5C_REPRODUCTION.md): additional computational settings for the illustrative examples and applications.
+- [Examples and Applications Reproduction Notes](APPLICATION_REPRODUCTION.md): additional computational settings for the illustrative examples and applications.
 - [Paper](https://arxiv.org/abs/2606.29021): theoretical development and numerical studies.
