@@ -1,6 +1,6 @@
 ﻿# Beta-trees for multivariate goodness-of-fit
 
-This repository contains the code and saved simulation outputs accompanying the manuscript **Beta-trees for testing multivariate goodness-of-fit and localizing deviations from a model** by Valerie N. P. Ho and Guenther Walther.
+This repository contains the code and saved simulation outputs accompanying the manuscript [Beta-trees for testing multivariate goodness-of-fit and localizing deviations from a model](https://arxiv.org/abs/2606.29021) by Valerie N. P. Ho and Guenther Walther.
 
 ## What the method does
 
