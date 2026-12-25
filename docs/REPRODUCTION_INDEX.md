@@ -842,7 +842,7 @@ Exact pixel-level correspondence between regenerated figures and the original ma
 - [User Guide](USER_GUIDE.md): detailed documentation of the reusable functions.
 - [Computational Metadata](COMPUTATIONAL_METADATA.md): computational settings and dependencies.
 - [Experiment Manifest](experiment_manifest.csv): structured overview of experiment configurations and result sources.
-- [Examples and Applications Reproduction Notes](STAGE5C_REPRODUCTION.md): additional details for the Gaussian and insurance examples.
+- [Examples and Applications Reproduction Notes](APPLICATION_REPRODUCTION.md): additional details for the Gaussian and insurance examples.
 - [Paper](https://arxiv.org/abs/2606.29021): methodological development and numerical results.
 
 ## Citation
