@@ -1,212 +1,280 @@
-﻿# Beta-trees for multivariate goodness-of-fit
+# Beta-trees for multivariate goodness-of-fit
 
-This repository contains the code and saved simulation outputs accompanying the manuscript [Beta-trees for testing multivariate goodness-of-fit and localizing deviations from a model](https://arxiv.org/abs/2606.29021) by Valerie N. P. Ho and Guenther Walther.
+This repository contains the R implementation and reproducibility materials accompanying the paper:
 
-## What the method does
+**[Beta-trees for testing multivariate goodness-of-fit and localizing deviations from a model](https://arxiv.org/abs/2606.29021)**  
+Valérie N. P. Ho and Guenther Walther
 
-A Beta-tree recursively partitions a multivariate sample space into axis-aligned rectangles. The procedure compares each rectangle's probability under a specified null model with simultaneous Beta confidence intervals derived from the observed data. It returns a global goodness-of-fit (GOF) score and rejection decision, as well as significant and minimal significant rectangles that help localize departures.
+## Overview
 
-The finite-sample type-I error guarantee applies to a **fixed, fully specified continuous null distribution**, subject to the assumptions in the manuscript. A model fitted to the same observations, including mixture and copula examples, is an empirical model-selection or diagnostic application; the fixed-null guarantee does not automatically apply.
+Beta-trees provide a multivariate goodness-of-fit (GOF) procedure that not only detects departures from a hypothesized distribution but also identifies regions of the sample space where these departures occur.
 
-## Quick start
+The method recursively partitions the sample space into axis-aligned rectangles and constructs simultaneous confidence intervals for their probability contents.
 
-Use R 4.0 or later. From the repository root, load the source interface:
+The implementation supports:
 
-```r
-source("R/load_beta_tree.R")
-```
+- Multivariate goodness-of-fit testing with finite-sample type-I error control.
+- Localization and visualization of departures from a null distribution.
+- Testing when null probabilities are available analytically or through Monte Carlo simulation.
+- Selection of the number of components in Gaussian mixture models.
+- Assessment of fitted copula models.
 
-The reusable interface uses base R. `mvtnorm` is needed for the included multivariate Normal and Gaussian mixture probability helpers and the mixture-selection procedure. The loader does not install packages.
+The finite-sample guarantees apply to fixed, fully specified continuous null distributions. Applications involving fitted distributions provide empirical model-selection and diagnostic tools.
 
-### Exact probability under a fully specified Gaussian null
+## Getting started
 
-```r
-set.seed(20261220)
-X <- cbind(rnorm(250), rnorm(250))
-normal_rectangle <- function(lower, upper) {
-  prod(pnorm(upper) - pnorm(lower))
-}
-fit <- beta_tree_gof_fit(X, normal_rectangle, alpha = 0.05)
-fit$score
-fit$reject
-fit$minimal_significant_rectangles
-```
+### Installation
 
-`X` is an `n` by `d` numeric matrix or data frame. The callback receives numeric `lower` and `upper` vectors of length `d`, including `-Inf` and `Inf` for unbounded sides, and must return one probability in `[0,1]`. See [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for callback validation, tree and multiplicity settings, result fields, and boundary conventions.
+Clone or download this repository and open its root directory in R or RStudio.
 
-### Monte Carlo null probabilities
+The code targets R 4.0 or later and has been tested with R 4.5.3. The core GOF procedure requires only base R.
 
-```r
-set.seed(20261221)
-X <- matrix(rnorm(2 * 250), ncol = 2)
-normal_sampler <- function(n) matrix(rnorm(2 * n), ncol = 2)
-fit_mc <- beta_tree_gof_mc_fit(
-  X, sampler = normal_sampler, m = 2000, alpha = 0.05, seed = 8128
-)
-fit_mc$score
-fit_mc$reject
-fit_mc$monte_carlo
-```
-
-The Monte Carlo sample must contain independent draws from the fixed null and must be independent of `X`. The public Monte Carlo interface uses the corrected family allocation: `alpha/2` for Beta-tree intervals and `alpha/2` for Clopper-Pearson intervals.
-
-### Significant regions and plotting
-
-`fit$significant_rectangles` contains every incompatible rectangle;
-`fit$minimal_significant_rectangles` removes duplicates and significant
-ancestors that contain smaller significant rectangles. For two-dimensional
-fits, `plot_beta_tree_rectangles(fit, X, xlim=c(0,1), ylim=c(0,1))` plots the
-minimal regions. Clipping is explicit; arbitrary input data are never silently
-clipped to the unit square. Localization area and metric helpers are described
-in the user guide.
-
-### Gaussian mixture selection
-
-```r
-selection <- beta_tree_mixture_select(
-  X, candidates = 2:10, alpha = 0.10, true_components = NULL
-)
-selection$selected_components
-selection$achieved_score_one
-selection$candidate_scores
-```
-
-Candidates are evaluated in increasing order and stop at the first GOF score
-of one; if none achieves one, the smallest candidate attaining the maximum
-evaluated score is selected. Scores after early stopping are not fabricated.
-Recovery of a known true component count is separate from attaining score one.
-Three-dimensional `mvtnorm::pmvnorm` calls may consume random numbers, so
-including candidate 1 can affect subsequent RNG state. Experiment A uses a
-separate, documented caching/evaluation scheme to preserve its paired baseline
-RNG sequence.
-
-## Installation and dependencies
-
-For core exact GOF with a user-supplied probability callback, no non-base R
-package is required. Install `mvtnorm` for Gaussian rectangle probabilities
-and mixture selection:
+For Gaussian rectangle probabilities and Gaussian mixture model selection, install:
 
 ```r
 install.packages("mvtnorm")
 ```
 
-The expanded simulation comparisons have additional dependencies. In
-particular, the KSD comparison uses `steinsampling`; the historical runs used
-version 0.1.2. The package is available from CRAN, but a current installation
-may be newer than the historical version. For exact historical comparison,
-install the archived 0.1.2 release from CRAN's archive and verify
-`packageVersion("steinsampling")`. Other experiment-specific scripts may use
-`copula`, `gsl`, `MASS`, and plotting/base packages; consult each experiment
-README and [docs/COMPUTATIONAL_METADATA.md](docs/COMPUTATIONAL_METADATA.md).
-The repository-local `.r-library` is not required for public use and should
-not be copied as a dependency installation.
+Load the Beta-tree functions:
 
-The package versions recorded with historical runs are not a complete
-repository-wide lockfile. Do not treat the current machine's installed package
-versions as the historical environment. No packages are installed by the
-loader or reproduction utilities.
+```r
+source("R/load_beta_tree.R")
+```
 
-## Repository map
+No R package installation is required for the Beta-tree implementation itself.
 
-- `R/`: reusable Beta-tree implementation and source entry point.
-- `examples/`: five small standalone examples.
-- `tests/`: inexpensive unit and regression checks.
-- `simulations/`, `simulation_*`: experiment-specific runners, utilities, and
-  validation code. Some legacy scripts execute work when sourced; inspect them
-  before running.
-- `results/`: raw data, summaries, calibration inputs, and checkpoints.
-- `figures/`: existing experiment figures.
-- `scripts/`: Stage 4 saved-result validation and reproduction entry points.
-- `docs/`: user guide, experiment index, manifest, and computing metadata.
-- `validation/`: saved-result validation reports and Stage 4 checks.
+## Usage
 
-## Tests and reproduction
+### 1. Goodness-of-fit testing
 
-From the repository root, the quick checks are:
+Suppose we want to test whether a bivariate dataset follows a standard Gaussian distribution with independent coordinates.
 
-```text
+```r
+set.seed(123)
+
+X <- cbind(rnorm(250), rnorm(250))
+
+normal_rectangle <- function(lower, upper) {
+  prod(pnorm(upper) - pnorm(lower))
+}
+
+fit <- beta_tree_gof_fit(
+  X,
+  null_probability = normal_rectangle,
+  alpha = 0.05
+)
+
+fit$score
+fit$reject
+```
+
+The input `X` is an n-by-d numeric matrix or data frame, with observations in rows and variables in columns.
+
+The argument `null_probability` is a function that computes the probability assigned by the null distribution to a rectangle specified by its lower and upper boundaries.
+
+The GOF score takes values between 0 and 1:
+
+- A score of 1 indicates that the null hypothesis is not rejected.
+- A score below 1 indicates that at least one rectangle is significant and the null hypothesis is rejected.
+
+To apply the procedure to your own data, replace `X` with your dataset and supply the corresponding null probability function.
+
+### 2. Localizing departures from the null distribution
+
+The fitted object provides the significant rectangles:
+
+```r
+fit$significant_rectangles
+```
+
+To obtain only the minimal significant rectangles:
+
+```r
+fit$minimal_significant_rectangles
+```
+
+These rectangles help identify where the hypothesized model is inconsistent with the observed data.
+
+For two-dimensional datasets, the minimal significant rectangles can also be visualized:
+
+```r
+plot_beta_tree_rectangles(
+  fit, X,
+  xlim = range(X[, 1]),
+  ylim = range(X[, 2])
+)
+```
+
+For additional plotting and localization tools, see the [User Guide](docs/USER_GUIDE.md).
+
+### 3. Testing with Monte Carlo null probabilities
+
+When the null probability of a rectangle cannot be computed analytically, the procedure can instead use independent observations simulated from the null distribution.
+
+```r
+normal_sampler <- function(n) {
+  matrix(rnorm(2 * n), ncol = 2)
+}
+
+fit_mc <- beta_tree_gof_mc_fit(
+  X,
+  sampler = normal_sampler,
+  m = 2000,
+  alpha = 0.05,
+  seed = 123
+)
+
+fit_mc$score
+fit_mc$reject
+fit_mc$monte_carlo
+```
+
+Here, `m` is the Monte Carlo sample size. The sampler must generate independent observations from the specified null distribution, independently of the observed data.
+
+The procedure accounts for Monte Carlo uncertainty through Clopper–Pearson confidence intervals, allocating half of the global significance level to each family of confidence intervals.
+
+### 4. Gaussian mixture model selection
+
+The Beta-tree GOF score can also be used to select the number of components in a Gaussian mixture model.
+
+```r
+set.seed(123)
+
+X_mix <- rbind(
+  matrix(rnorm(1000, mean = -2), ncol = 2),
+  matrix(rnorm(1000, mean =  2), ncol = 2)
+)
+
+selection <- beta_tree_mixture_select(
+  X_mix,
+  candidates = 2:5,
+  alpha = 0.10
+)
+
+selection$selected_components
+selection$candidate_scores
+selection$achieved_score_one
+```
+
+For each candidate number of components, a Gaussian mixture is fitted using k-means clustering and assessed using the Beta-tree GOF score.
+
+The procedure selects the smallest candidate achieving a score of 1. If no candidate achieves 1, it selects the smallest candidate attaining the highest score.
+
+Because the candidate distributions are fitted to the observed data, this application is interpreted as an empirical model-selection procedure rather than a test covered by the fixed-null finite-sample guarantee.
+
+## Further examples and documentation
+
+The [examples/](examples/) directory contains five standalone examples covering:
+
+1. Goodness-of-fit testing under a Gaussian null.
+2. Goodness-of-fit testing under a uniform null.
+3. Testing with Monte Carlo null probabilities.
+4. Extraction and visualization of minimal significant rectangles.
+5. Gaussian mixture model selection.
+
+The following documentation provides further details:
+
+| Documentation | Description |
+|---|---|
+| [User Guide](docs/USER_GUIDE.md) | Function arguments, probability callbacks, returned objects, and practical usage |
+| [Reproduction Guide](docs/REPRODUCTION_INDEX.md) | Instructions for reproducing the simulation studies and applications in the paper |
+| [Computational Metadata](docs/COMPUTATIONAL_METADATA.md) | Package versions, simulation settings, and computational requirements |
+
+## Reproducing the paper
+
+The repository includes the simulation scripts, saved numerical results, calibration inputs, and figure assets associated with the paper.
+
+Two reproduction workflows are available:
+
+- **Reproduction from saved results:** regenerate numerical summaries, tables, and figures without repeating the simulation experiments.
+- **Full simulation regeneration:** run the original experiment scripts using the documented settings and dependencies.
+
+The first option is recommended for readers who wish to inspect and verify the reported results without incurring substantial computational costs.
+
+### Running the tests
+
+From the repository root:
+
+```sh
 Rscript tests/run_tests.R
 ```
 
-The base-R suite covers tree construction, probability callbacks, confidence
-intervals, multiplicity, rejection, localization, Monte Carlo allocation,
-mixture selection, input validation, and fixed-case legacy regression checks.
-It does not prove the theoretical guarantee or independently rerun the
-simulation study.
+Install `mvtnorm` before running the complete test suite.
 
-For saved-result reproduction, see [docs/REPRODUCTION_INDEX.md](docs/REPRODUCTION_INDEX.md).
-The Stage 4 commands read saved results and write new run-labelled outputs:
+The tests cover tree construction, probability calculations, confidence intervals, multiplicity correction, rejection decisions, localization, Monte Carlo allocation, and mixture model selection.
 
-```text
+### Reproducing tables and figures from saved results
+
+```sh
 Rscript scripts/validate_saved_results.R
-Rscript scripts/reproduce_tables.R reproduced_results/stage4/<validation-run>
-Rscript scripts/reproduce_figures.R reproduced_results/stage4/<validation-run>
+Rscript scripts/reproduce_tables.R reproduced_results/tables_run1
+Rscript scripts/reproduce_figures.R reproduced_results/figures_run1
 ```
 
-The currently implemented Stage 4 utilities cover a subset of tables and
-figures; the index identifies results that need manuscript-specific inputs or
-an application run. They do not launch simulation runners. Full experiments
-must be selected and run individually using their experiment documentation;
-there is no all-experiments launch command. Stage 4 did not rerun simulations.
+Additional reproduction scripts and manuscript-specific instructions are provided in the [Reproduction Guide](docs/REPRODUCTION_INDEX.md).
+
+These commands use existing saved results and do not launch the full simulation studies.
+
+### Simulation studies
+
+The simulation materials cover:
+
+- Comparisons with projection-based Cramér–von Mises, kernel Stein discrepancy, and energy-distance tests.
+- Global and localized alternatives.
+- Localization accuracy.
+- Sensitivity to dimension, coordinate orientation and ordering.
+- Full-tree versus leaf-only testing.
+- Sensitivity to tree construction and stopping thresholds.
+- Monte Carlo sample-size sensitivity.
+- Gaussian mixture model selection.
+
+### Applications
+
+Reproduction scripts are also provided for the Gaussian illustrative example and the insurance-data copula application.
+
+The Gaussian example figures can be regenerated using the original plotting code and random seed, although exact equivalence to the original manuscript panels has not been independently established.
+
+For the overlapping Gaussian mixture illustration in Figure 4, a representative equivalent figure is provided because the original plotting inputs are unavailable.
+
+See the [Illustrative Examples and Applications Reproduction Guide](docs/STAGE5C_REPRODUCTION.md) for detailed instructions and reproducibility limitations.
 
 ## Computational requirements
 
-Quick examples and tests complete in seconds on the recorded environment.
-Expensive runs vary considerably: the candidate-range mixture sensitivity
-experiment took about 22.53 hours; competing-procedure experiments use saved
-null calibrations and KSD bootstrap calculations. Per-experiment worker counts,
-calibration settings, runtimes, and missing historical metadata are listed in
-the computational metadata and experiment manifest. Do not run full runners
-when the goal is only to regenerate saved-result tables or figures.
+The core GOF procedure, standalone examples, and unit tests can be run on a standard personal computer.
 
-## Citation and attribution
+The full simulation studies require additional R packages and considerably more computation. Depending on the experiment, these packages include `mvtnorm`, `steinsampling`, `copula`, `gsl`, and `MASS`.
 
-Please cite the manuscript using its final publication details once available.
-Do not infer acceptance, publication, or DOI status from this working
-repository. The original Beta-tree implementation builds on code by
-[Qian Zhao](https://github.com/zq00/BetaTree); preserve that attribution.
-Third-party packages retain their own licenses. The proposed software license and remaining provenance/authority questions are summarized in the License section below and in NOTICE.
+Historical package versions, random seeds, calibration settings, and available runtime information are documented in the [Computational Metadata](docs/COMPUTATIONAL_METADATA.md).
 
-## Stage 5C original examples and application
+Saved results are provided to facilitate reproduction without repeating computationally expensive experiments.
 
-The original Gaussian illustration was reproduced with its indexed seeds:
-1,000 Type-I replicates and 1,000 power replicates at n=1500 and alpha=0.10.
-The resulting rates were 0.069 (MCSE 0.008015) and 0.937 (MCSE 0.007683),
-matching the manuscript's 0.07 and 0.94 after rounding. Run
-`Rscript scripts/reproduce_original_toy_example_stage5c.R reproduced_results/stage5c/gaussian_example_rerun`
-to write replicate and summary CSV files to a fresh directory.
+## Repository structure
 
-The same seed-5 plotting block can be regenerated with
-`Rscript scripts/reproduce_original_toy_figures_stage5c.R reproduced_results/stage5c/gaussian_figures_rerun`.
-Insurance
-Table 4 scores and Figure 5 are reproduced with:
+| Directory | Contents |
+|---|---|
+| `R/` | Reusable Beta-tree GOF functions |
+| `examples/` | Standalone usage examples |
+| `tests/` | Unit and regression tests |
+| `simulations/`, `simulation_*/` | Simulation scripts and experiment-specific utilities |
+| `results/` | Saved numerical results and calibration inputs |
+| `figures/` | Saved figures |
+| `scripts/` | Validation and reproduction utilities |
+| `docs/` | User documentation and reproduction instructions |
 
-```text
-Rscript scripts/reproduce_insurance_application_stage5c.R reproduced_results/stage5c/insurance_application_rerun
-```
+## Citation
 
-This command uses `copula::loss`, applies the original uncensored-row filter
-and rank/(n+1) transform, and writes scores, metadata, minimal rectangles,
-and Figure 5 PNG/PDF to that new directory. It computes Clayton 0.9212598,
-Frank 0.9842520, and Gumbel-Hougaard 1.0, matching the displayed table after
-rounding. The original script contains no seed; the probability calculations
-are deterministic. Stage 5C package setup and the limits on Figure 4 are
-documented in [docs/STAGE5C_REPRODUCTION.md](docs/STAGE5C_REPRODUCTION.md).
+If you use this methodology or implementation in your research, please cite:
 
-For Figure 4, the repository did not contain the original representative
-sample or plotting inputs. A separately labeled equivalent k=2/k=3 illustration
-from one newly seeded overlap dataset is available with
-`Rscript scripts/reproduce_representative_mixture_figure_stage5c.R reproduced_results/stage5c/mixture_figure_equivalent_rerun`; it is not
-an exact reproduction and does not rerun the mixture recovery study.
+Ho, V. N. P. and Walther, G. (2026). *Beta-trees for testing multivariate goodness-of-fit and localizing deviations from a model*. [arXiv:2606.29021](https://arxiv.org/abs/2606.29021).
 
-The expanded simulation studies, mixture recovery experiment, and Experiment
-A were not rerun. The Stage 5C outputs reproduce two original examples and do
-not establish independent reproduction of the complete simulation study.
+## Acknowledgments
 
+The implementation builds on the original [BetaTree implementation by Qian Zhao](https://github.com/zq00/BetaTree) and the Beta-tree methodology developed by Guenther Walther and Qian Zhao.
 
 ## License
 
-The software source in this repository is proposed for release under the GNU Affero General Public License, version 3 only (AGPL-3.0-only); see [LICENSE](LICENSE) and [NOTICE](NOTICE). The reusable implementation is based in part on the BetaTree R implementation by Qian Zhao. The authors have confirmed the redistribution rights and authority for this release. The exact upstream revision used locally remains undocumented. The manuscript, saved numerical results, figures, and third-party data are not automatically licensed by the software license; review their applicable terms separately. Third-party dependencies retain their own licenses.
+The software source code is released under the GNU Affero General Public License, version 3 only (AGPL-3.0-only).
 
+See [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing and attribution information.
 
-
+Third-party dependencies retain their respective licenses. The software license does not automatically extend to the manuscript, saved numerical results, figures, or third-party data.
