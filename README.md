@@ -1,9 +1,6 @@
 # Beta-trees for multivariate goodness-of-fit
 
-This repository contains the R implementation and reproducibility materials accompanying the paper:
-
-**[Beta-trees for testing multivariate goodness-of-fit and localizing deviations from a model](https://arxiv.org/abs/2606.29021)**  
-Valérie N. P. Ho and Guenther Walther
+This repository contains the R implementation and reproducibility materials accompanying the paper: [Beta-trees for testing multivariate goodness-of-fit and localizing deviations from a model](https://arxiv.org/abs/2606.29021), Valérie N. P. Ho and Guenther Walther
 
 ## Overview
 
