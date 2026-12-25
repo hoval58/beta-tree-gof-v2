@@ -1,0 +1,29 @@
+run_label: local_sqrt_n_B1000
+study: local_sqrt_n
+B: 1000
+started: 2026-09-24 12:36:10.931017
+finished: 2026-09-24 12:39:21.580049
+elapsed_seconds: 190.649
+configurations: 12
+rows: 12000
+failures: 0
+
+R version 4.5.3 (2026-03-11 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: America/Los_Angeles
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.3

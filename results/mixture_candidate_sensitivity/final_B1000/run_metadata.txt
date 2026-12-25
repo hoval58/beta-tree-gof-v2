@@ -1,0 +1,8 @@
+phase=final_B1000
+replicates_per_setting=1000
+started_at=2026-12-17 22:25:52 UTC
+completed_at=2026-12-18 20:57:43 UTC
+elapsed_seconds=81111.707584
+R_version=R version 4.5.3 (2026-03-11 ucrt)
+mvtnorm_version=1.5.0
+MASS_version=7.3.65

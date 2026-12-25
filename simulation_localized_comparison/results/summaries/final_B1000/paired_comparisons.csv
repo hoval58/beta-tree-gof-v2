@@ -1,0 +1,22 @@
+"epsilon","comparison","competitor","jointly_successful_replicates","beta_tree_rejection_probability","competitor_rejection_probability","paired_difference","paired_mcse","beta_only_rejections","competitor_only_rejections"
+0,"Beta-tree minus Projection-CvM","Projection-CvM",1000,0.04,0.038,0.002,0.00800375287350003,33,31
+0,"Beta-tree minus KSD","KSD",1000,0.04,0.045,-0.005,0.00793964974278073,29,34
+0,"Beta-tree minus Energy","Energy",1000,0.04,0.035,0.005,0.0078125563061034,33,28
+0.01,"Beta-tree minus Projection-CvM","Projection-CvM",1000,0.055,0.049,0.006,0.00848740455239622,39,33
+0.01,"Beta-tree minus KSD","KSD",1000,0.055,0.052,0.003,0.00854775198891873,38,35
+0.01,"Beta-tree minus Energy","Energy",1000,0.055,0.048,0.007,0.00830782883911435,38,31
+0.02,"Beta-tree minus Projection-CvM","Projection-CvM",1000,0.059,0.068,-0.009,0.00932770100324866,39,48
+0.02,"Beta-tree minus KSD","KSD",1000,0.059,0.073,-0.014,0.00915903313062508,35,49
+0.02,"Beta-tree minus Energy","Energy",1000,0.059,0.066,-0.007,0.00943610301130928,41,48
+0.04,"Beta-tree minus Projection-CvM","Projection-CvM",1000,0.183,0.194,-0.011,0.0126110284290393,74,85
+0.04,"Beta-tree minus KSD","KSD",1000,0.183,0.21,-0.027,0.0132833522669335,75,102
+0.04,"Beta-tree minus Energy","Energy",1000,0.183,0.176,0.007,0.0126138856071438,83,76
+0.06,"Beta-tree minus Projection-CvM","Projection-CvM",1000,0.402,0.398,0.004,0.0154991685010592,122,118
+0.06,"Beta-tree minus KSD","KSD",1000,0.402,0.417,-0.015,0.0160322185623834,121,136
+0.06,"Beta-tree minus Energy","Energy",1000,0.402,0.36,0.042,0.0151811220424074,137,95
+0.08,"Beta-tree minus Projection-CvM","Projection-CvM",1000,0.72,0.662,0.058,0.0145893402472096,137,79
+0.08,"Beta-tree minus KSD","KSD",1000,0.72,0.688,0.032,0.0143938592178464,120,88
+0.08,"Beta-tree minus Energy","Energy",1000,0.72,0.64,0.08,0.0149607427564217,155,75
+0.1,"Beta-tree minus Projection-CvM","Projection-CvM",1000,0.914,0.874,0.04,0.0096173017261856,67,27
+0.1,"Beta-tree minus KSD","KSD",1000,0.914,0.881,0.033,0.00989994994982344,66,33
+0.1,"Beta-tree minus Energy","Energy",1000,0.914,0.856,0.058,0.0103316379506225,84,26

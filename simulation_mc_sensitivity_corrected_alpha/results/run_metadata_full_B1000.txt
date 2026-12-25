@@ -1,0 +1,19 @@
+tag: full_B1000
+started_this_invocation: 2026-12-06 16:19:48 PST
+finished: 2026-12-06 16:39:57 PST
+wall_seconds_this_invocation: 1208.60472798347
+resumed: FALSE
+B: 1000
+n: 2000
+global_alpha: 0.1
+beta_tree_family_budget: 0.05
+clopper_pearson_family_budget: 0.05
+guaranteed_global_bound: 0.1
+m_grid: 2000,10000,20000,50000,100000
+ratio_grid: 1,5,10,25,50
+data_seeds: 1:B
+legacy_mc_base_seeds: 100000 + replicate_id
+extension_seeds: 1000000 + 100000 * segment_id + replicate_id
+beta_tree_functions_md5: 05c651b94c43760b92ffb2dda26cd53d
+mc_example_md5: 124f1ea89d04ab3572e3462f6f3c300b
+previous_full_raw_md5: 7fc83f071f363c53746e2fc72155f74c

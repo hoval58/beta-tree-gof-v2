@@ -1,0 +1,3 @@
+Figure 1 (main, alpha = 0.05). Empirical rejection probabilities for the fully specified null N2(0,I2) under location shifts, correlation misspecification, standardized heavy-tailed alternatives, and moment-matched symmetric Gaussian mixtures. Curves compare Beta-tree, projection-averaged Cramer-von Mises, Kernel Stein Discrepancy, and energy-distance tests on the same simulated datasets. The horizontal dotted line marks the nominal level; each point is based on 1,000 outer replicates.
+
+Figure S1 (alpha = 0.10). Empirical rejection probabilities for the same fully specified Gaussian-null comparison at nominal level 0.10. Methods, alternatives, sample sizes, paired datasets, and plotting conventions are identical to Figure 1.

@@ -1,0 +1,105 @@
+---
+title: "Beta-tree Global Goodness-of-Fit Simulation Study"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+project_dir <- normalizePath(file.path(getwd(), "..", ".."), mustWork = TRUE)
+summary_dir <- file.path(
+  project_dir, "results", "global_gof", "summaries", "final_B1000"
+)
+figure_dir <- file.path(project_dir, "figures", "global_gof")
+
+power <- read.csv(file.path(summary_dir, "power_summary.csv"),
+                  stringsAsFactors = FALSE)
+size <- read.csv(file.path(summary_dir, "empirical_size_table.csv"),
+                 check.names = FALSE, stringsAsFactors = FALSE)
+validation <- readLines(file.path(summary_dir, "result_validation.txt"))
+```
+
+# Study design
+
+The fully specified null is
+
+\[
+H_0:F=N_2(0,I_2).
+\]
+
+The study evaluates location shifts, correlation misspecification,
+covariance-standardized Student distributions, and symmetric moment-matched
+Gaussian mixtures. Each configuration uses 1,000 replicates at sample sizes
+250, 500, and 1,000 and nominal levels 0.05 and 0.10. The same generated data
+are used for both nominal levels.
+
+# Empirical size
+
+```{r size-table}
+size_display <- data.frame(
+  n = size$n,
+  Method = size$method,
+  `Rate (alpha=.05)` = sprintf("%.3f", size$`rejection_rate.0.05`),
+  `MCSE (alpha=.05)` = sprintf("%.4f", size$`Monte_Carlo_SE.0.05`),
+  `Rate (alpha=.10)` = sprintf("%.3f", size$`rejection_rate.0.1`),
+  `MCSE (alpha=.10)` = sprintf("%.4f", size$`Monte_Carlo_SE.0.1`),
+  check.names = FALSE
+)
+knitr::kable(size_display, align = c("r", "l", "r", "r", "r", "r"))
+```
+
+# Power at alpha = 0.05
+
+```{r main-figure, out.width='100%', fig.cap='Empirical rejection probabilities under four alternative families at nominal level 0.05. Columns give sample size and rows give the alternative family. Each point is based on 1,000 Monte Carlo replicates.'}
+knitr::include_graphics(file.path(figure_dir, "power_alpha_005.png"))
+```
+
+# Power at alpha = 0.10
+
+```{r supplementary-figure, out.width='100%', fig.cap='Supplementary empirical rejection probabilities at nominal level 0.10.'}
+knitr::include_graphics(file.path(figure_dir, "power_alpha_010.png"))
+```
+
+# Complete numerical results
+
+```{r full-results}
+power_display <- power[, c(
+  "alternative", "effect_label", "n", "alpha", "method",
+  "number_of_replicates", "rejection_rate", "Monte_Carlo_SE",
+  "lower_MC_CI", "upper_MC_CI", "mean_runtime", "median_runtime"
+)]
+numeric_columns <- c(
+  "rejection_rate", "Monte_Carlo_SE", "lower_MC_CI", "upper_MC_CI",
+  "mean_runtime", "median_runtime"
+)
+power_display[numeric_columns] <- lapply(
+  power_display[numeric_columns], function(x) round(x, 4)
+)
+knitr::kable(power_display)
+```
+
+# Objective summary
+
+```{r narrative, results='asis'}
+summary_lines <- readLines(file.path(summary_dir, "manuscript_summary.md"))
+# The report already provides its own headings, so omit the duplicate title.
+cat(paste(summary_lines[-1L], collapse = "\n"))
+```
+
+# Validation and reproducibility
+
+```{r validation}
+cat(paste(validation, collapse = "\n"))
+```
+
+The complete replicate-level output is stored in
+`results/global_gof/raw/final_B1000/`. Session information and run metadata are
+stored in the same directory.
+
+```{r session-info}
+sessionInfo()
+```

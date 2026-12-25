@@ -1,0 +1,2 @@
+Figure 1. Empirical rejection probability versus standardized contiguous departure c, with one panel per sample size. Error bars are +/- 1.96 Monte Carlo standard errors; the dotted horizontal line is alpha=0.05.
+Figure 2. Empirical rejection probability versus c, with one panel per method and curves for the three sample sizes. Error bars are +/- 1.96 Monte Carlo standard errors; the dotted horizontal line is alpha=0.05.

@@ -1,0 +1,81 @@
+Previous allocation: 0.10 Beta-tree + 0.10 Clopper-Pearson; bound <= 0.20
+Corrected allocation: 0.05 Beta-tree + 0.05 Clopper-Pearson; bound <= 0.10
+rep1_beta_budget=TRUE value=0.05000000000000001
+rep1_cp_budget=TRUE value=0.05000000000000001
+rep1_combined_budget=TRUE value=0.10000000000000002
+rep1_identical_family_levels=TRUE
+rep1_tree_unchanged=TRUE
+rep1_counts_unchanged=TRUE
+rep1_m2000_beta_intervals_wider=TRUE
+rep1_m2000_cp_intervals_wider=TRUE
+rep1_m2000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep1_m2000_finite=TRUE
+rep1_m10000_beta_intervals_wider=TRUE
+rep1_m10000_cp_intervals_wider=TRUE
+rep1_m10000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep1_m10000_finite=TRUE
+rep1_m20000_beta_intervals_wider=TRUE
+rep1_m20000_cp_intervals_wider=TRUE
+rep1_m20000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep1_m20000_finite=TRUE
+rep1_m50000_beta_intervals_wider=TRUE
+rep1_m50000_cp_intervals_wider=TRUE
+rep1_m50000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep1_m50000_finite=TRUE
+rep1_m100000_beta_intervals_wider=TRUE
+rep1_m100000_cp_intervals_wider=TRUE
+rep1_m100000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep1_m100000_finite=TRUE
+rep2_beta_budget=TRUE value=0.05000000000000001
+rep2_cp_budget=TRUE value=0.05000000000000001
+rep2_combined_budget=TRUE value=0.10000000000000002
+rep2_identical_family_levels=TRUE
+rep2_tree_unchanged=TRUE
+rep2_counts_unchanged=TRUE
+rep2_m2000_beta_intervals_wider=TRUE
+rep2_m2000_cp_intervals_wider=TRUE
+rep2_m2000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep2_m2000_finite=TRUE
+rep2_m10000_beta_intervals_wider=TRUE
+rep2_m10000_cp_intervals_wider=TRUE
+rep2_m10000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep2_m10000_finite=TRUE
+rep2_m20000_beta_intervals_wider=TRUE
+rep2_m20000_cp_intervals_wider=TRUE
+rep2_m20000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep2_m20000_finite=TRUE
+rep2_m50000_beta_intervals_wider=TRUE
+rep2_m50000_cp_intervals_wider=TRUE
+rep2_m50000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep2_m50000_finite=TRUE
+rep2_m100000_beta_intervals_wider=TRUE
+rep2_m100000_cp_intervals_wider=TRUE
+rep2_m100000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep2_m100000_finite=TRUE
+rep3_beta_budget=TRUE value=0.05000000000000001
+rep3_cp_budget=TRUE value=0.05000000000000001
+rep3_combined_budget=TRUE value=0.10000000000000002
+rep3_identical_family_levels=TRUE
+rep3_tree_unchanged=TRUE
+rep3_counts_unchanged=TRUE
+rep3_m2000_beta_intervals_wider=TRUE
+rep3_m2000_cp_intervals_wider=TRUE
+rep3_m2000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep3_m2000_finite=TRUE
+rep3_m10000_beta_intervals_wider=TRUE
+rep3_m10000_cp_intervals_wider=TRUE
+rep3_m10000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep3_m10000_finite=TRUE
+rep3_m20000_beta_intervals_wider=TRUE
+rep3_m20000_cp_intervals_wider=TRUE
+rep3_m20000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep3_m20000_finite=TRUE
+rep3_m50000_beta_intervals_wider=TRUE
+rep3_m50000_cp_intervals_wider=TRUE
+rep3_m50000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep3_m50000_finite=TRUE
+rep3_m100000_beta_intervals_wider=TRUE
+rep3_m100000_cp_intervals_wider=TRUE
+rep3_m100000_rejection_monotone=TRUE old=FALSE corrected=FALSE
+rep3_m100000_finite=TRUE
+all_checks_passed=TRUE

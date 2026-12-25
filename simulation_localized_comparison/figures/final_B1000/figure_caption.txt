@@ -1,0 +1,1 @@
+Empirical global rejection probability under spatially localized alternatives. Competing methods are applied after the known coordinate-wise qnorm transformation. Error bars are +/- 1.96 Monte Carlo standard errors, truncated to [0,1]; the dashed line marks alpha=0.05.

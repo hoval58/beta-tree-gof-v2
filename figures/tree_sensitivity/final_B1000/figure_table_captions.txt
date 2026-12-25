@@ -1,0 +1,7 @@
+Figure 1. Full-tree versus leaf-only Beta-tree testing at the manuscript stopping threshold 4 log(n). Panel A shows power against the moment-matched Gaussian mixture, Panel B shows detection probability for the localized uniform-mixture alternative, and Panel C shows mean intersection-over-union conditional on rejection. Error bars in Panels A and B are pointwise 95% Monte Carlo intervals.
+
+Figure 2. Sensitivity to the minimum-node-size threshold c log(n), c in {2,4,8}. Panel A shows global-alternative power, Panel B reports total node counts with maximum depth D annotated, and Panel C reports localized IoU conditional on rejection. Solid-circle and dashed-triangle series distinguish full-tree and leaf-only testing.
+
+Figure 3. Targeted d=10 coordinate-depth experiment under sparse N_10(delta e_j,I_10) shifts with delta=0.20. Curves show rejection probability by signal coordinate for the three stopping thresholds; error bars are pointwise 95% Monte Carlo intervals.
+
+Table 1. Empirical size and Beta-tree complexity under N_2(0,I_2), by sample size, tested-node collection, and minimum-node-size threshold.

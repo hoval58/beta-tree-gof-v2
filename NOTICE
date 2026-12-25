@@ -1,0 +1,10 @@
+﻿# Attribution and licensing notice
+
+The reusable Beta-tree implementation in this repository is based in part on the BetaTree R implementation by Qian Zhao, upstream project `zq00/BetaTree` (https://github.com/zq00/BetaTree). The upstream repository currently identifies its license as AGPL-3.0. Its current `main` revision observed for this preparation is `9e4f31212732d21abe249e7a0138bd4a0eca71ff`; the revision from which local code was derived has not been established.
+
+The local source identifies `beta_tree_functions.R` as the legacy implementation and `R/beta_tree_core.R` as an extraction/reorganization of that implementation. The local code retains related functions such as `BuildKDTree`; detailed function-by-function provenance and authorship are not fully documented. Preserve this attribution and review the upstream/local source history before redistribution.
+
+The candidate proposes GNU AGPL version 3 only (`AGPL-3.0-only`) for software files. This notice does not grant rights beyond those held by the authors. The authors have confirmed the necessary redistribution rights and authority for the software release. The exact historical upstream revision and function-by-function provenance remain undocumented.
+
+The software license does not automatically apply to the manuscript, saved numerical results, figures, or third-party data. Their reuse terms require separate author and source review. Third-party dependencies retain their own licenses.
+

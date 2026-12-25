@@ -1,0 +1,13 @@
+﻿.Rhistory
+.RData
+.Rproj.user/
+.r-library/
+renv/library/
+**/library/
+**/checkpoints/
+validation/
+*.tmp
+*.bak
+reproduced_results/stage4/
+reproduced_results/stage5b/
+reproduced_results/stage6a/

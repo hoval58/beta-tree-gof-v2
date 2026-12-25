@@ -1,0 +1,9 @@
+raw_rows=102000
+dataset_count=51000
+expected_dataset_count=51000
+datasets_with_alpha_dependent_seed=0
+datasets_with_alpha_dependent_node_count=0
+failed_or_na_runs=0
+mean_method_runtime_seconds=0.005040
+median_method_runtime_seconds=0.000000
+summed_method_runtime_seconds=514.120

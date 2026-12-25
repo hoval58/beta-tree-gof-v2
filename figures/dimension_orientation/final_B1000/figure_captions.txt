@@ -1,0 +1,4 @@
+Figure A. Empirical Beta-tree rejection probabilities for axis-aligned and diagonal Gaussian mean shifts with identical Euclidean norm. The null is fully specified N_d(0,I_d), n=1000, and alpha=0.05.
+Figure B. Empirical Beta-tree rejection probabilities when an equal one-coordinate mean shift occurs first, in the middle, or last in the deterministic coordinate cycle.
+Figure C. Paired d=10 coordinate-permutation sensitivity. Each underlying dataset is re-evaluated after placing its informative variable at every position 1,...,10.
+Figure D. Median end-to-end Beta-tree runtime, including tree construction, exact null rectangle probabilities, confidence intervals, and the global decision.

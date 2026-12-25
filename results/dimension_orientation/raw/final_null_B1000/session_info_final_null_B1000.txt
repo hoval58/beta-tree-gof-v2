@@ -1,0 +1,27 @@
+run_label: final_null_B1000
+mode: null
+B: 1000
+n: 1000
+alpha: 0.05
+workers: 8
+elapsed_seconds: 10.105623960
+
+R version 4.5.3 (2026-03-11 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: America/Los_Angeles
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.3 parallel_4.5.3

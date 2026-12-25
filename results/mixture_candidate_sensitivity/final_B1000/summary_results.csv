@@ -1,0 +1,9 @@
+"setting","mixture_setting","candidate_range","candidate_label","successful_replicates","failures","recovery_probability","mcse","ci95_lower","ci95_upper","mean_selected","proportion_below_3","proportion_above_3","proportion_selected_score_one","paired_successes_with_baseline","proportion_differs_from_baseline"
+"well_separated_3d","Well-separated, 3D (n=5000)","baseline_2_10","$J=\{2,\ldots,10\}$",1000,0,0.972,0.0052168956286282,0.959785112626157,0.981315313804462,3.049,0,0.028,0.874,1000,0
+"well_separated_3d","Well-separated, 3D (n=5000)","include_1_10","$J=\{1,\ldots,10\}$",1000,0,0.972,0.0052168956286282,0.959785112626157,0.981315313804462,3.049,0,0.028,0.874,1000,0
+"well_separated_3d","Well-separated, 3D (n=5000)","restricted_2_5","$J=\{2,\ldots,5\}$",1000,0,0.976,0.00483983470792134,0.964499361468641,0.984563616766492,3.036,0,0.024,0.871,1000,0.005
+"well_separated_3d","Well-separated, 3D (n=5000)","expanded_2_15","$J=\{2,\ldots,15\}$",1000,0,0.971,0.00530650544143696,0.958615280883598,0.980494062675615,3.061,0,0.029,0.874,1000,0.001
+"overlapping_2d","Overlapping, 2D (n=10000)","baseline_2_10","$J=\{2,\ldots,10\}$",1000,0,0.988,0.00344325427466518,0.979132320408964,0.993784474440405,3.044,0,0.012,0,1000,0
+"overlapping_2d","Overlapping, 2D (n=10000)","include_1_10","$J=\{1,\ldots,10\}$",1000,0,0.988,0.00344325427466518,0.979132320408964,0.993784474440405,3.044,0,0.012,0,1000,0
+"overlapping_2d","Overlapping, 2D (n=10000)","restricted_2_5","$J=\{2,\ldots,5\}$",1000,0,0.997,0.00172945077987204,0.991257976761522,0.99938090006835,3.003,0,0.003,0,1000,0.009
+"overlapping_2d","Overlapping, 2D (n=10000)","expanded_2_15","$J=\{2,\ldots,15\}$",1000,0,0.974,0.00503229569878401,0.962134877521079,0.982947213654371,3.207,0,0.026,0,1000,0.014

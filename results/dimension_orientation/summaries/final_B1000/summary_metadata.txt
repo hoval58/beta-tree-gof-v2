@@ -1,0 +1,5 @@
+study_label: final_B1000
+source_runs: final_null_B1000, final_main_B1000, final_permutation_B1000, final_rotation_B1000
+raw_rows: 103000
+summary_rows: 103
+failures: 0

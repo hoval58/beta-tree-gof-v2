@@ -1,0 +1,29 @@
+run_label: region_size_B200
+study: region_size
+B: 200
+started: 2026-09-24 12:32:38.464034
+finished: 2026-09-24 12:35:57.863481
+elapsed_seconds: 199.400
+configurations: 63
+rows: 12600
+failures: 0
+
+R version 4.5.3 (2026-03-11 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: America/Los_Angeles
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.3

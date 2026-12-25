@@ -1,0 +1,5 @@
+Run: final_B1000
+Raw rows: 408000
+Expected replicates per configuration: 1000
+Failures recorded: 0
+PASS: all paired-design and output checks passed.
