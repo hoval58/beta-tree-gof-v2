@@ -1,11 +1,11 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 # Reproduce the original LOSS/ALAE copula application without sourcing
 # real_data_example.R (which also sources a plotting script with top-level
-# toy computations). Results are written to a new Stage 5C directory.
+# toy computations). Results are written to a new output directory.
 
 args <- commandArgs(trailingOnly = TRUE)
 out_dir <- if (length(args)) args[[1L]] else
-  file.path("reproduced_results", "stage5c", "insurance_application")
+  file.path("reproduced_results", "applications", "insurance_application")
 if (dir.exists(out_dir) && length(list.files(out_dir, all.files = TRUE,
                                                no.. = TRUE))) {
   stop("Refusing to overwrite non-empty output directory: ", out_dir)

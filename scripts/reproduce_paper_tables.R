@@ -1,8 +1,8 @@
-﻿#!/usr/bin/env Rscript
+#!/usr/bin/env Rscript
 # SPDX-License-Identifier: AGPL-3.0-only
 # Build table-data exports from saved summaries only. Does not launch runners.
 args <- commandArgs(trailingOnly = TRUE)
-out <- if (length(args)) args[[1L]] else "reproduced_results/stage5b"
+out <- if (length(args)) args[[1L]] else "reproduced_results/paper_tables"
 root <- normalizePath(getwd(), winslash = "/")
 if (!grepl("^([A-Za-z]:|/)", out)) out <- file.path(root, out)
 out <- normalizePath(out, winslash = "/", mustWork = FALSE)

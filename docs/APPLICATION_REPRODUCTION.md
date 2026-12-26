@@ -77,7 +77,7 @@ The covariance matrix remains unchanged.
 Run:
 
 ```sh
-Rscript scripts/reproduce_original_toy_example_stage5c.R reproduced_results/gaussian_example_run1
+Rscript scripts/reproduce_gaussian_example.R reproduced_results/gaussian_example_run1
 ```
 
 The script uses the original replicate-indexed random seeds, resetting the seed separately for each replicate.
@@ -102,7 +102,7 @@ The illustrative figures use a dataset of size 1,500 generated with random seed 
 Run:
 
 ```sh
-Rscript scripts/reproduce_original_toy_figures_stage5c.R reproduced_results/gaussian_figures_run1
+Rscript scripts/reproduce_gaussian_figures.R reproduced_results/gaussian_figures_run1
 ```
 
 This command uses the original plotting functions and random seed to reconstruct the illustrative dataset, its Beta-tree partition, and the significant regions under the shifted null distribution.
@@ -149,7 +149,7 @@ A dedicated reproduction script therefore generates a representative equivalent 
 Run:
 
 ```sh
-Rscript scripts/reproduce_representative_mixture_figure_stage5c.R reproduced_results/mixture_figure_run1
+Rscript scripts/reproduce_mixture_illustration.R reproduced_results/mixture_figure_run1
 ```
 
 The generated panels illustrate the same methodological setting using a newly generated representative dataset.
@@ -215,7 +215,7 @@ These probability calculations are deterministic. No random seed is specified in
 Run:
 
 ```sh
-Rscript scripts/reproduce_insurance_application_stage5c.R reproduced_results/insurance_application_run1
+Rscript scripts/reproduce_insurance_application.R reproduced_results/insurance_application_run1
 ```
 
 The reproduced GOF scores are:

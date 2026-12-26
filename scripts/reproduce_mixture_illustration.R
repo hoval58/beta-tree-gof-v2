@@ -1,11 +1,11 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 # Create a representative, explicitly labeled equivalent illustration of
 # manuscript Figure 4 using one overlapping-mixture dataset. This does not
 # rerun either 1,000-replicate mixture study or Experiment A. No saved original
 # Figure 4 dataset/seed/fit bundle was found, so this is not pixel/data-exact.
 args <- commandArgs(trailingOnly = TRUE)
 out_dir <- if (length(args)) args[[1L]] else
-  file.path("reproduced_results", "stage5c", "mixture_figure_equivalent")
+  file.path("reproduced_results", "applications", "mixture_figure_equivalent")
 if (dir.exists(out_dir) && length(list.files(out_dir, all.files = TRUE,
                                                no.. = TRUE))) {
   stop("Refusing to overwrite non-empty output directory: ", out_dir)

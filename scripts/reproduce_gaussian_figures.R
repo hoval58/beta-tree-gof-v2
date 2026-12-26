@@ -1,11 +1,11 @@
-﻿# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 # Recreate the two original Gaussian illustrative panels from the exact
 # seed-5 block and plotting helpers in plotting_toy_example.R. Only function
 # definitions are evaluated; the original script's top-level example is not
 # sourced. Outputs are isolated from the historical figure files.
 args <- commandArgs(trailingOnly = TRUE)
 out_dir <- if (length(args)) args[[1L]] else
-  file.path("reproduced_results", "stage5c", "gaussian_figures")
+  file.path("reproduced_results", "applications", "gaussian_figures")
 if (dir.exists(out_dir) && length(list.files(out_dir, all.files = TRUE,
                                                no.. = TRUE))) {
   stop("Refusing to overwrite non-empty output directory: ", out_dir)

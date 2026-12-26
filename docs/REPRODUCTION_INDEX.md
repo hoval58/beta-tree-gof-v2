@@ -122,7 +122,7 @@ Some original experiment scripts execute computations when sourced. Inspect thes
 The numerical contents of main Tables 1–3 and supplementary Tables S1–S16 can be reconstructed from the saved simulation results using:
 
 ```sh
-Rscript scripts/reproduce_stage5b_tables.R reproduced_results/paper_tables_run1
+Rscript scripts/reproduce_paper_tables.R reproduced_results/paper_tables_run1
 ```
 
 The utility exports numerical results in CSV and LaTeX formats.
@@ -182,7 +182,7 @@ The experiment-specific directories contain additional numerical summaries and s
 The Gaussian illustrative figures can be regenerated using:
 
 ```sh
-Rscript scripts/reproduce_original_toy_figures_stage5c.R reproduced_results/gaussian_figures_run1
+Rscript scripts/reproduce_gaussian_figures.R reproduced_results/gaussian_figures_run1
 ```
 
 This script uses the original plotting code and random seed 5 to reconstruct the illustrative dataset of size 1,500 and the corresponding Beta-tree results.
@@ -220,7 +220,7 @@ The original representative sample and plotting inputs for the overlapping Gauss
 A representative equivalent illustration comparing two- and three-component fits can be generated using:
 
 ```sh
-Rscript scripts/reproduce_representative_mixture_figure_stage5c.R reproduced_results/mixture_figure_run1
+Rscript scripts/reproduce_mixture_illustration.R reproduced_results/mixture_figure_run1
 ```
 
 This command uses a newly seeded overlapping-mixture dataset to illustrate the same methodological behavior.
@@ -232,7 +232,7 @@ It is not an exact reproduction of the original Figure 4 and does not repeat the
 The insurance application command reproduces the GOF scores and corresponding localization plot:
 
 ```sh
-Rscript scripts/reproduce_insurance_application_stage5c.R reproduced_results/insurance_run1
+Rscript scripts/reproduce_insurance_application.R reproduced_results/insurance_run1
 ```
 
 See the insurance application section below for details.
@@ -269,7 +269,7 @@ These figures are regenerated from the saved numerical results and recorded plot
 The Gaussian example in Section 5.1 can be reproduced using:
 
 ```sh
-Rscript scripts/reproduce_original_toy_example_stage5c.R reproduced_results/gaussian_example_run1
+Rscript scripts/reproduce_gaussian_example.R reproduced_results/gaussian_example_run1
 ```
 
 The command uses the original indexed random seeds and performs:
@@ -332,7 +332,7 @@ Install the required dependencies as described in the [Computational Metadata](C
 Run:
 
 ```sh
-Rscript scripts/reproduce_insurance_application_stage5c.R reproduced_results/insurance_application_run1
+Rscript scripts/reproduce_insurance_application.R reproduced_results/insurance_application_run1
 ```
 
 The script applies the original filtering and transformation procedure, including:

@@ -329,7 +329,7 @@ A dedicated script generates a representative equivalent illustration using a do
 
 This illustration should be distinguished from an exact reproduction of the original figure or a repetition of the original mixture recovery experiment.
 
-Detailed reproduction settings and commands for these examples are available in the [Examples and Applications Reproduction Notes](STAGE5C_REPRODUCTION.md).
+Detailed reproduction settings and commands for these examples are available in the [Examples and Applications Reproduction Notes](APPLICATION_REPRODUCTION.md).
 
 ## Parallel computation
 

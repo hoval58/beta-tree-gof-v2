@@ -1,9 +1,9 @@
-﻿#!/usr/bin/env Rscript
+#!/usr/bin/env Rscript
 # SPDX-License-Identifier: AGPL-3.0-only
 # Faithful, output-isolated reproduction of the two loops in toy_example.R.
 # No original manuscript or simulation file is sourced or modified.
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 1L) stop("Usage: Rscript scripts/reproduce_original_toy_example_stage5c.R OUTPUT_DIRECTORY")
+if (length(args) != 1L) stop("Usage: Rscript scripts/reproduce_gaussian_example.R OUTPUT_DIRECTORY")
 out <- args[[1L]]
 if (!grepl("^([A-Za-z]:|/)", out)) out <- file.path(getwd(), out)
 out <- normalizePath(out, winslash = "/", mustWork = FALSE)

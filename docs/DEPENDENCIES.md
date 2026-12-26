@@ -25,9 +25,9 @@ use base R. Plotting uses base `graphics` and `grDevices`.
 | `mvtnorm` | Normal and Gaussian mixture rectangle probabilities; mixture experiments | 1.5.0 recorded for Experiment A; versions are not recorded for every run |
 | `MASS` | Some legacy mixture experiment code | 7.3.65 recorded for Experiment A |
 | `steinsampling` | KSD comparison | 0.1.2 in comparison validation and bundled project library |
-| `copula` | Insurance `loss` dataset and copula utilities | Not recorded for the application; Stage 5C used 1.1-7 |
-| `gsl` | Loaded by the legacy insurance application (no GSL-specific call in the inspected computation) | Not recorded for the application; Stage 5C used 2.1-9 |
-| `ggplot2` | Legacy manuscript figure helpers | Not recorded for the original figures; Stage 5C used 4.0.5 |
+| `copula` | Insurance `loss` dataset and copula utilities | Not recorded for the application; 1.1-7 was used in the documented reproduction environment |
+| `gsl` | Loaded by the legacy insurance application (no GSL-specific call in the inspected computation) | Not recorded for the application; 2.1-9 was used in the documented reproduction environment |
+| `ggplot2` | Legacy manuscript figure helpers | Not recorded for the original figures; 4.0.5 was used in the documented reproduction environment |
 
 Base packages and recommended packages include `stats`, `graphics`,
 `grDevices`, `utils`, `parallel`, and `MASS` where available. Projection-CvM,
@@ -58,11 +58,11 @@ Sources: [CRAN `steinsampling` index](https://cran.r-project.org/web/packages/st
 [CRAN `steinsampling` archive](https://cran.r-project.org/src/contrib/Archive/steinsampling/),
 and the bundled `DESCRIPTION` file.
 
-## Stage 5C reproduction environment
+## Documented reproduction environment
 
 For the original insurance application and plotting functions, packages were
 installed from CRAN's Windows binary repository into a new isolated user
-library outside the repository. Stage 5C used `copula` 1.1-7, `gsl` 2.1-9,
+library outside the repository. The documented reproduction environment used `copula` 1.1-7, `gsl` 2.1-9,
 and `ggplot2` 4.0.5, plus their runtime imports. The package source was
 `https://cloud.r-project.org/bin/windows/contrib/4.5/`; these are current
 reproduction versions, not the historical application environment.
@@ -84,10 +84,10 @@ install.packages(c("mvtnorm", "copula", "ggplot2"))
 
 The legacy application loads `gsl`, although the inspected application
 probability calculations use explicit deterministic copula CDF formulas and
-do not call a GSL function. The Stage 5C scripts accept the optional
+do not call a GSL function. The reproduction scripts accept the optional
 `BETA_TREE_R_LIB` environment variable to add a user library via `.libPaths()`;
 they do not hard-code a personal path or change system libraries. `steinsampling`
-was not installed or used in Stage 5C; its historical 0.1.2 version remains
+was not installed or used for these application reproductions; its historical 0.1.2 version remains
 distinct from newer CRAN releases.
 
 ## Reproducibility limits
