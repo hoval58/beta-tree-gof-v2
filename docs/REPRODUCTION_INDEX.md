@@ -327,7 +327,7 @@ The candidate-range sensitivity experiment in Supplementary Section 6 is a separ
 
 The insurance application in Section 6.2 uses the `loss` dataset available through the R package `copula`.
 
-Install the required dependencies as described in the [Computational Metadata](COMPUTATIONAL_METADATA.md) and [Examples and Applications Reproduction Notes](STAGE5C_REPRODUCTION.md).
+Install the required dependencies as described in the [Computational Metadata](COMPUTATIONAL_METADATA.md) and [Examples and Applications Reproduction Notes](APPLICATION_REPRODUCTION.md).
 
 Run:
 
@@ -357,7 +357,7 @@ The original application script is:
 real_data_example.R
 ```
 
-Further settings and dependencies for the Gaussian and insurance examples are documented in [Examples and Applications Reproduction Notes](STAGE5C_REPRODUCTION.md).
+Further settings and dependencies for the Gaussian and insurance examples are documented in [Examples and Applications Reproduction Notes](APPLICATION_REPRODUCTION.md).
 
 ## Simulation studies
 
