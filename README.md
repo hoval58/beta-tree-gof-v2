@@ -233,7 +233,7 @@ The Gaussian example figures can be regenerated using the original plotting code
 
 For the overlapping Gaussian mixture illustration in Figure 4, a representative equivalent figure is provided because the original plotting inputs are unavailable.
 
-See the [Illustrative Examples and Applications Reproduction Guide](docs/STAGE5C_REPRODUCTION.md) for detailed instructions and reproducibility limitations.
+See the [Illustrative Examples and Applications Reproduction Guide](docs/APPLICATION_REPRODUCTION.md) for detailed instructions and reproducibility limitations.
 
 ## Computational requirements
 
